@@ -8,14 +8,14 @@ public class Account {
     private BigDecimal balance;
 
     public Account(String name, BigDecimal balance, int accountNumber) throws Exception {
-        if (name == null||name.trim()=="") {
+        if (name == null||name.trim().isBlank()) {
             throw new IllegalArgumentException("Name must not be empty");
         }
           if(balance ==null){
-            throw new NullPointerException("Balnce shouldnot be nuul");
+            throw new IllegalArgumentException("Balance shouldnot be null");
           }
         if (balance.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Balance should be greater than 0");
+            throw new IllegalArgumentException("Balance must not be negative");
         }
         this.name = name;
         this.balance = balance;
