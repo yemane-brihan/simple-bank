@@ -3,39 +3,29 @@ package bank.app;
 import java.math.BigDecimal;
 
 import bank.model.Account;
+import bank.model.SavingsAccount;;
 
 public class Main {
     public static void main(String[] args) {
-        BigDecimal bg = new BigDecimal("0");
+        BigDecimal bg = new BigDecimal("1000");
 
         try {
-            Account account1 = new Account("yemane", bg, 1661853653);
-             Account account2 = new Account("", bg, 1661853653);
-             Account account3 = new Account(" ", bg, 1661853653);
-            account1.deposit(new BigDecimal(100));
+            BigDecimal annualRate = new BigDecimal("0");
+            Account account1 = new SavingsAccount("yemane", bg, 1661853653, annualRate);
+            account1.applyMonthEnd();
             System.out.println(account1.getBalance());
-            account1.deposit(new BigDecimal(-5));
-            account1.deposit(null);
-            account1.deposit(new BigDecimal(30));
-            System.out.println(account1.getBalance());
-            account1.withdraw(new BigDecimal(500));
-            System.out.println(account1.getBalance());
-            account1.withdraw(new BigDecimal(0));
-            System.out.println(account1.getBalance());
-             account2.deposit(new BigDecimal(100));
-             account3.deposit(new BigDecimal(45));
 
-        } catch(NumberFormatException ex){
-            System.out.println("Invalid number:" +ex.getMessage());
-        }
-        catch(IllegalStateException ex){
+        } catch (NumberFormatException ex) {
+            System.out.println("Invalid number:" + ex.getMessage());
+        } catch (IllegalStateException ex) {
+            System.out.println(ex.getMessage());
+        } catch (IllegalArgumentException ex) {
             System.out.println(ex.getMessage());
         }
 
         catch (Exception ex) {
-         System.out.println(ex.getMessage());
+            System.out.println(ex.getMessage());
         }
-      
 
     }
 }
