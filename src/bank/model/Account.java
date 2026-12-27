@@ -53,11 +53,15 @@ public abstract class Account {
             throw new IllegalArgumentException("Withdraw should be greater than zero.");
 
         }
-        if (amount.compareTo(balance) > 0) {
+        if (amount.compareTo(getAvailableFunds()) > 0) {
             throw new IllegalStateException("Insufficient balance");
         } else {
             balance = balance.subtract(amount);
         }
+    }
+
+    public BigDecimal getAvailableFunds(){
+        return  balance;
     }
 
     public BigDecimal getBalance() {

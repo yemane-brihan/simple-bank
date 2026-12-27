@@ -13,6 +13,10 @@ public class Main {
             BigDecimal annualRate = new BigDecimal("0.12");
             Account account1 = new SavingsAccount("yemane", bg, 1661853653, annualRate);
             account1.applyMonthEnd();
+             account1.applyMonthEnd();
+              account1.applyMonthEnd();
+               account1.applyMonthEnd();
+                account1.applyMonthEnd();
             System.out.println(account1.getBalance());
 
         } catch (NumberFormatException ex) {
