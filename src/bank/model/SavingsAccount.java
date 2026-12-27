@@ -30,4 +30,8 @@ public class SavingsAccount extends Account {
 
     }
 
+    public String toString(){
+        return "" + getAvailableFunds();
+    }
+
 }

@@ -2,11 +2,12 @@ package bank.model;
 
 import java.math.BigDecimal;
 
+
 public abstract class Account {
     private final int accountNumber;
     private String holderName;
     private BigDecimal balance;
-
+   
     public Account(String holderName, BigDecimal balance, int accountNumber) throws Exception {
         if (holderName == null || holderName.trim().isBlank()) {
             throw new IllegalArgumentException("Name must not be empty");
@@ -25,7 +26,7 @@ public abstract class Account {
     public abstract void applyMonthEnd();
 
     protected void adjustBalace(BigDecimal amount) {
-       balance = balance.add(amount);
+        balance = balance.add(amount);
     }
 
     public void deposit(BigDecimal amount) throws Exception {
@@ -60,8 +61,8 @@ public abstract class Account {
         }
     }
 
-    public BigDecimal getAvailableFunds(){
-        return  balance;
+    public BigDecimal getAvailableFunds() {
+        return balance;
     }
 
     public BigDecimal getBalance() {
@@ -75,5 +76,7 @@ public abstract class Account {
     public int getAccountNumber() {
         return accountNumber;
     }
+
+  
 
 }

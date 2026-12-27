@@ -22,6 +22,16 @@ public class CheckingAccount extends Account {
     }
 
     public void applyMonthEnd() {
+        BigDecimal fee = monthlyFee.negate();
+        adjustBalace(fee);
+    }
 
+    @Override
+    public BigDecimal getAvailableFunds() {
+        return getBalance().add(overDraftLimt);
+    }
+
+    public String toString() {
+        return "Ba: " + getAvailableFunds();
     }
 }
