@@ -10,7 +10,7 @@ public class Main {
         BigDecimal bg = new BigDecimal("1000");
 
         try {
-            BigDecimal annualRate = new BigDecimal("0");
+            BigDecimal annualRate = new BigDecimal("0.12");
             Account account1 = new SavingsAccount("yemane", bg, 1661853653, annualRate);
             account1.applyMonthEnd();
             System.out.println(account1.getBalance());

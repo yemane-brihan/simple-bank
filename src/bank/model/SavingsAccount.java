@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 public class SavingsAccount extends Account {
-    private BigDecimal annualRate = new BigDecimal("0.12");
+    private BigDecimal annualRate;
 
     public SavingsAccount(String holderName, BigDecimal balance,
             int accountNumber, BigDecimal annualRate)
@@ -24,8 +24,8 @@ public class SavingsAccount extends Account {
     public void applyMonthEnd() {
         BigDecimal calaculateRateMonthly = getBalance()
                 .multiply(annualRate)
-                .divide(BigDecimal.valueOf(12), 8, RoundingMode.HALF_UP)
-                .setScale(2, RoundingMode.HALF_UP);
+                .divide(BigDecimal.valueOf(12), 2, RoundingMode.HALF_UP);
+               
         adjustBalace(calaculateRateMonthly);
 
     }
