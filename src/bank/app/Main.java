@@ -5,7 +5,9 @@ import java.util.ArrayList;
 
 import bank.model.Account;
 import bank.model.CheckingAccount;
-import bank.model.SavingsAccount;;
+import bank.model.SavingsAccount;
+import bank.model.Transaction;
+import bank.model.TransactionType;;
 
 public class Main {
     public static void main(String[] args) {
@@ -41,6 +43,15 @@ public class Main {
             System.out.println("Refused:" + ex.getMessage());
 
         }
+Transaction t= new Transaction(TransactionType.DEPOSIT, 
+    new BigDecimal("100"),new BigDecimal("100"));
+    try{
+        Transaction t1 = new Transaction(null, null, null);
+    }catch(IllegalArgumentException ex){
+        System.out.println(ex.getMessage());
+    }
 
+    System.out.println(t);
+    System.out.println(t.geyAmount());
     }
 }
