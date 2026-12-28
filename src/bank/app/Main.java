@@ -10,53 +10,36 @@ import bank.model.SavingsAccount;;
 public class Main {
     public static void main(String[] args) {
 
-         ArrayList<Account> accounts = new ArrayList<>();
+        ArrayList<Account> accounts = new ArrayList<>();
 
-        BigDecimal bg = new BigDecimal("1000");
-
-        try {
-            BigDecimal over = new BigDecimal(400);
-            BigDecimal month = new BigDecimal(1600);
-            Account account2 = new CheckingAccount("ye", over, 01, over, month);
-            // account2.withdraw(new BigDecimal(400));
-            // account2.withdraw(new BigDecimal(300));
-            // account2.withdraw(new BigDecimal(200));
-          
-            account2.applyMonthEnd();
-         accounts.add(account2);
-         
-            System.out.println(account2.getAvailableFunds());
-            // account2.withdraw(new BigDecimal(1));
-
-            BigDecimal annualRate = new BigDecimal("0.12");
-            Account account1 = new SavingsAccount("yemane", bg, 1661853653, annualRate);
-          accounts.add(account1);
-            account1.applyMonthEnd();
-            account1.applyMonthEnd();
-            account1.applyMonthEnd();
-            account1.applyMonthEnd();
-            account1.applyMonthEnd();
+         Account account1 = new SavingsAccount("yemane", new BigDecimal("100"), 1, new BigDecimal("0.12"));
             System.out.println(account1.getBalance());
 
-            accounts.add(account1);
+        try {
 
-        } catch (NumberFormatException ex) {
-            System.out.println("Invalid number:" + ex.getMessage());
-        } catch (IllegalStateException ex) {
-            System.out.println(ex.getMessage());
+           
+            account1.withdraw(null);
+            account1.withdraw(new BigDecimal("150"));
+            account1.deposit(new BigDecimal("50"));
+
         } catch (IllegalArgumentException ex) {
-            System.out.println(ex.getMessage());
+            System.out.println("Refused: " + ex.getMessage());
+
+        } catch (IllegalStateException ex) {
+            System.out.println("Refused:" + ex.getMessage());
         }
+        System.out.println("======================================");
+        try {
+        
+            Account c1 = new CheckingAccount("yemane", new BigDecimal("1000"), 2,
+                    new BigDecimal("500"), new BigDecimal("5"));
 
-        catch (Exception ex) {
-            System.out.println(ex.getMessage());
-        }
+            c1.withdraw(new BigDecimal("400"));
+            System.out.println(c1.getBalance());
+            System.out.println(c1.getAvailableFunds());
+        } catch (IllegalArgumentException ex) {
+            System.out.println("Refused:" + ex.getMessage());
 
-
-        System.out.println("==================================");
-
-        for(Account a:accounts){
-            System.out.println(a);
         }
 
     }

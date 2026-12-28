@@ -8,7 +8,7 @@ public abstract class Account {
     private String holderName;
     private BigDecimal balance;
    
-    public Account(String holderName, BigDecimal balance, int accountNumber) throws Exception {
+    public Account(String holderName, BigDecimal balance, int accountNumber)  {
         if (holderName == null || holderName.trim().isBlank()) {
             throw new IllegalArgumentException("Name must not be empty");
         }
@@ -25,11 +25,11 @@ public abstract class Account {
 
     public abstract void applyMonthEnd();
 
-    protected void adjustBalace(BigDecimal amount) {
+    protected void adjustBalance(BigDecimal amount) {
         balance = balance.add(amount);
     }
 
-    public void deposit(BigDecimal amount) throws Exception {
+    public void deposit(BigDecimal amount)  {
         if (amount == null) {
             throw new IllegalArgumentException("Amount cannot be null");
         }
@@ -45,7 +45,7 @@ public abstract class Account {
 
     }
 
-    public void withdraw(BigDecimal amount) throws Exception {
+    public void withdraw(BigDecimal amount){
         if (amount == null) {
             throw new IllegalArgumentException("Withdraw cannot be null");
         }

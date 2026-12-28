@@ -3,11 +3,11 @@ package bank.model;
 import java.math.BigDecimal;
 
 public class CheckingAccount extends Account {
-    private final BigDecimal overDraftLimt;
+    private final BigDecimal overdraftLimit;
     private final BigDecimal monthlyFee;
 
     public CheckingAccount(String holderName, BigDecimal balance, int accountNumber, BigDecimal overDraftLimt,
-            BigDecimal monthlyFee) throws Exception {
+            BigDecimal monthlyFee) {
         super(holderName, balance, accountNumber);
         if (monthlyFee == null || overDraftLimt == null) {
             throw new IllegalArgumentException("Monthly fee or overdrafit must not null");
@@ -17,18 +17,20 @@ public class CheckingAccount extends Account {
             throw new IllegalArgumentException("Montly fee or overdraft must not negative");
         }
         this.monthlyFee = monthlyFee;
-        this.overDraftLimt = overDraftLimt;
+        this.overdraftLimit = overDraftLimt;
+
+        applyMonthEnd();
 
     }
 
     public void applyMonthEnd() {
         BigDecimal fee = monthlyFee.negate();
-        adjustBalace(fee);
+        adjustBalance(fee);
     }
 
     @Override
     public BigDecimal getAvailableFunds() {
-        return getBalance().add(overDraftLimt);
+        return getBalance().add(overdraftLimit);
     }
 
     public String toString() {

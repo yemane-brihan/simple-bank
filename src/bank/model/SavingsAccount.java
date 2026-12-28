@@ -8,7 +8,7 @@ public class SavingsAccount extends Account {
 
     public SavingsAccount(String holderName, BigDecimal balance,
             int accountNumber, BigDecimal annualRate)
-            throws Exception {
+             {
 
         super(holderName, balance, accountNumber);
         if (annualRate == null)
@@ -26,7 +26,7 @@ public class SavingsAccount extends Account {
                 .multiply(annualRate)
                 .divide(BigDecimal.valueOf(12), 2, RoundingMode.HALF_UP);
                
-        adjustBalace(calaculateRateMonthly);
+       adjustBalance(calaculateRateMonthly);
 
     }
 
