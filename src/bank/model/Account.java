@@ -44,8 +44,9 @@ public abstract class Account {
         }
 
         else {
-            record(TransactionType.DEPOSIT, amount);
+            
             balance = balance.add(amount);
+            record(TransactionType.DEPOSIT, amount);
 
         }
 

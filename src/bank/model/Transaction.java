@@ -10,7 +10,9 @@ public class Transaction {
     private final BigDecimal balanceAfter;
     private final LocalDateTime time;
 
-    public Transaction(TransactionType transactionType, BigDecimal amount, BigDecimal balanceAfter) {
+    public Transaction(TransactionType transactionType,
+            BigDecimal amount,
+            BigDecimal balanceAfter) {
         if (transactionType == null) {
             throw new IllegalArgumentException(" Transaction type  Must not be null");
         }
@@ -26,14 +28,12 @@ public class Transaction {
             throw new IllegalArgumentException("Balance after must not be null");
         }
 
-
-
         this.transactionType = transactionType;
         this.amount = amount;
         this.balanceAfter = balanceAfter;
         time = LocalDateTime.now();
-       
-    }   
+
+    }
 
     public TransactionType getTransactionType() {
         return transactionType;
@@ -51,11 +51,11 @@ public class Transaction {
         return time;
     }
 
-  @Override
-public String toString() {
-    DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-    return String.format("%s  %-10s %10s   balance %s",
-            time.format(format), transactionType, amount, balanceAfter);
-}
+    @Override
+    public String toString() {
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        return String.format("%s  %-10s %10s   balance %s",
+                time.format(format), transactionType, amount, balanceAfter);
+    }
 
 }
