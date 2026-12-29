@@ -41,7 +41,7 @@ public class Main {
         }
         Transaction t = new Transaction(TransactionType.DEPOSIT,
                 new BigDecimal("100"), new BigDecimal("100"));
-         Account x = new SavingsAccount("X", new BigDecimal("0"), 1, new BigDecimal("0.12"));
+        Account x = new SavingsAccount("X", new BigDecimal("0"), 1, new BigDecimal("0.12"));
 
         System.out.println(x.getTransactions().size());
         x.deposit(new BigDecimal("1000"));
@@ -60,7 +60,7 @@ public class Main {
         c.applyMonthEnd();
         System.out.println(c.getBalance());
 
-        System.out.println(t);
-        System.out.println(t.getAmount());
+        System.out.println(c.getStatement());
+
     }
 }

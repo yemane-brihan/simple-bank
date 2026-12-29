@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 public class SavingsAccount extends Account {
-    private BigDecimal annualRate;
+    private final BigDecimal annualRate;
 
     public SavingsAccount(String holderName, BigDecimal balance,
             int accountNumber, BigDecimal annualRate) {
@@ -30,7 +30,7 @@ public class SavingsAccount extends Account {
     }
 
     public String toString() {
-        return "" + getAvailableFunds();
+        return "Available fund: " + getAvailableFunds();
     }
 
 }

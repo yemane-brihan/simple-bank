@@ -92,4 +92,14 @@ public abstract class Account {
     public List<Transaction> getTransactions() {
         return Collections.unmodifiableList(transactions);
     }
+
+   public String getStatement() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("Account ").append(accountNumber).append(" - ").append(holderName).append("\n");
+    for (Transaction t : transactions) {
+        sb.append(t).append("\n");
+    }
+    sb.append("Current balance: ").append(balance);
+    return sb.toString();
+}
 }
