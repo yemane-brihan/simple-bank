@@ -29,8 +29,8 @@ public abstract class Account {
     public abstract void applyMonthEnd();
 
     protected void adjustBalance(BigDecimal amount, TransactionType transactionType) {
-        record(transactionType, amount.abs());
         balance = balance.add(amount);
+        record(transactionType, amount.abs());
 
     }
 
@@ -44,7 +44,7 @@ public abstract class Account {
         }
 
         else {
-            
+
             balance = balance.add(amount);
             record(TransactionType.DEPOSIT, amount);
 
@@ -64,8 +64,8 @@ public abstract class Account {
         if (amount.compareTo(getAvailableFunds()) > 0) {
             throw new IllegalStateException("Insufficient balance");
         } else {
-            record(TransactionType.WITHDRAWAL, amount);
             balance = balance.subtract(amount);
+            record(TransactionType.WITHDRAWAL, amount);
 
         }
 
