@@ -26,9 +26,7 @@ public class Transaction {
             throw new IllegalArgumentException("Balance after must not be null");
         }
 
-        if (balanceAfter.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Balance after must not be negative");
-        }
+
 
         this.transactionType = transactionType;
         this.amount = amount;

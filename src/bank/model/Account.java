@@ -28,9 +28,10 @@ public abstract class Account {
 
     public abstract void applyMonthEnd();
 
-    protected void adjustBalance(BigDecimal amount,TransactionType transactionType) {
-        balance = balance.add(amount);
+    protected void adjustBalance(BigDecimal amount, TransactionType transactionType) {
         record(transactionType, amount.abs());
+        balance = balance.add(amount);
+
     }
 
     public void deposit(BigDecimal amount) {
@@ -43,8 +44,8 @@ public abstract class Account {
         }
 
         else {
-            balance = balance.add(amount);
             record(TransactionType.DEPOSIT, amount);
+            balance = balance.add(amount);
 
         }
 
@@ -62,9 +63,9 @@ public abstract class Account {
         if (amount.compareTo(getAvailableFunds()) > 0) {
             throw new IllegalStateException("Insufficient balance");
         } else {
-
-            balance = balance.subtract(amount);
             record(TransactionType.WITHDRAWAL, amount);
+            balance = balance.subtract(amount);
+
         }
 
     }
@@ -93,13 +94,13 @@ public abstract class Account {
         return Collections.unmodifiableList(transactions);
     }
 
-   public String getStatement() {
-    StringBuilder sb = new StringBuilder();
-    sb.append("Account ").append(accountNumber).append(" - ").append(holderName).append("\n");
-    for (Transaction t : transactions) {
-        sb.append(t).append("\n");
+    public String getStatement() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Account ").append(accountNumber).append(" - ").append(holderName).append("\n");
+        for (Transaction t : transactions) {
+            sb.append(t).append("\n");
+        }
+        sb.append("Current balance: ").append(balance);
+        return sb.toString();
     }
-    sb.append("Current balance: ").append(balance);
-    return sb.toString();
-}
 }

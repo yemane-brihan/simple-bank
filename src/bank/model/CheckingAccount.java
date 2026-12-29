@@ -10,11 +10,11 @@ public class CheckingAccount extends Account {
             BigDecimal monthlyFee) {
         super(holderName, balance, accountNumber);
         if (monthlyFee == null || overdraftLimt == null) {
-            throw new IllegalArgumentException("Monthly fee or overdrafit must not null");
+            throw new IllegalArgumentException("Monthly fee or overdraftLimt must not null");
         }
 
         if (monthlyFee.compareTo(BigDecimal.ZERO) < 0 || overdraftLimt.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Montly fee or overdraft must not negative");
+            throw new IllegalArgumentException("Monthly fee or overdraftLimt must not negative");
         }
         this.monthlyFee = monthlyFee;
         this.overdraftLimit = overdraftLimt;
