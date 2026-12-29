@@ -19,8 +19,6 @@ public class CheckingAccount extends Account {
         this.monthlyFee = monthlyFee;
         this.overdraftLimit = overDraftLimt;
 
-        applyMonthEnd();
-
     }
 
     public void applyMonthEnd() {

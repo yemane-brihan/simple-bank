@@ -1,14 +1,18 @@
 package bank.model;
 
+import bank.model.Transaction;
 import java.math.BigDecimal;
-
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public abstract class Account {
     private final int accountNumber;
     private String holderName;
     private BigDecimal balance;
-   
-    public Account(String holderName, BigDecimal balance, int accountNumber)  {
+    private ArrayList<Transaction> transactions = new ArrayList<>();
+
+    public Account(String holderName, BigDecimal balance, int accountNumber) {
         if (holderName == null || holderName.trim().isBlank()) {
             throw new IllegalArgumentException("Name must not be empty");
         }
@@ -29,7 +33,7 @@ public abstract class Account {
         balance = balance.add(amount);
     }
 
-    public void deposit(BigDecimal amount)  {
+    public void deposit(BigDecimal amount) {
         if (amount == null) {
             throw new IllegalArgumentException("Amount cannot be null");
         }
@@ -40,12 +44,13 @@ public abstract class Account {
 
         else {
             balance = balance.add(amount);
+            record(TransactionType.DEPOSIT, amount);
 
         }
 
     }
 
-    public void withdraw(BigDecimal amount){
+    public void withdraw(BigDecimal amount) {
         if (amount == null) {
             throw new IllegalArgumentException("Withdraw cannot be null");
         }
@@ -57,8 +62,11 @@ public abstract class Account {
         if (amount.compareTo(getAvailableFunds()) > 0) {
             throw new IllegalStateException("Insufficient balance");
         } else {
+
             balance = balance.subtract(amount);
+            record(TransactionType.WITHDRAWAL, amount);
         }
+
     }
 
     public BigDecimal getAvailableFunds() {
@@ -77,6 +85,11 @@ public abstract class Account {
         return accountNumber;
     }
 
-  
+    private void record(TransactionType transactionType, BigDecimal amount) {
+        transactions.add(new Transaction(transactionType, amount, balance));
+    }
 
+    public List<Transaction> getTransactions() {
+        return Collections.unmodifiableList(transactions);
+    }
 }

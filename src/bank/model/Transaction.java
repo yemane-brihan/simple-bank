@@ -9,7 +9,7 @@ public class Transaction {
     private final BigDecimal balanceAfter;
     private final LocalDateTime time;
 
- public    Transaction(TransactionType transactionType, BigDecimal amount, BigDecimal balanceAfter) {
+    public Transaction(TransactionType transactionType, BigDecimal amount, BigDecimal balanceAfter) {
         if (transactionType == null || amount == null) {
             throw new IllegalArgumentException(" Trasaction type or Amount Must not be null");
         }
@@ -24,7 +24,7 @@ public class Transaction {
         return transactionType;
     }
 
-    public BigDecimal geyAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
@@ -37,7 +37,8 @@ public class Transaction {
     }
 
     public String toString() {
-        return "" + time +":\nTrasaction Type"+ transactionType+" \nBalance After:" + balanceAfter+"\nAmount: " + amount;
+        return "" + time + ":\nTrasaction Type: " + transactionType + " \nBalance After:" + balanceAfter + "\nAmount: "
+                + amount;
     }
 
 }

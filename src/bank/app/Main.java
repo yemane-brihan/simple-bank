@@ -12,14 +12,11 @@ import bank.model.TransactionType;;
 public class Main {
     public static void main(String[] args) {
 
-        ArrayList<Account> accounts = new ArrayList<>();
-
-         Account account1 = new SavingsAccount("yemane", new BigDecimal("100"), 1, new BigDecimal("0.12"));
-            System.out.println(account1.getBalance());
+        Account account1 = new SavingsAccount("yemane", new BigDecimal("100"), 1, new BigDecimal("0.12"));
+        System.out.println(account1.getBalance());
 
         try {
 
-           
             account1.withdraw(null);
             account1.withdraw(new BigDecimal("150"));
             account1.deposit(new BigDecimal("50"));
@@ -32,7 +29,7 @@ public class Main {
         }
         System.out.println("======================================");
         try {
-        
+
             Account c1 = new CheckingAccount("yemane", new BigDecimal("1000"), 2,
                     new BigDecimal("500"), new BigDecimal("5"));
 
@@ -43,15 +40,20 @@ public class Main {
             System.out.println("Refused:" + ex.getMessage());
 
         }
-Transaction t= new Transaction(TransactionType.DEPOSIT, 
-    new BigDecimal("100"),new BigDecimal("100"));
-    try{
-        Transaction t1 = new Transaction(null, null, null);
-    }catch(IllegalArgumentException ex){
-        System.out.println(ex.getMessage());
-    }
+        Transaction t = new Transaction(TransactionType.DEPOSIT,
+                new BigDecimal("100"), new BigDecimal("100"));
+        Account x = new SavingsAccount("X", new BigDecimal("0"), 1, new BigDecimal("0.12"));
+        System.out.println(x.getTransactions().size());
+        x.deposit(new BigDecimal("1000"));
+        System.out.println(x.getTransactions().size());
 
-    System.out.println(t);
-    System.out.println(t.geyAmount());
+        try {
+            Transaction t1 = new Transaction(null, null, null);
+        } catch (IllegalArgumentException ex) {
+            System.out.println(ex.getMessage());
+        }
+
+        System.out.println(t);
+        System.out.println(t.getAmount());
     }
 }
