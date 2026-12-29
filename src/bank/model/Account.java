@@ -1,6 +1,5 @@
 package bank.model;
 
-import bank.model.Transaction;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -10,7 +9,7 @@ public abstract class Account {
     private final int accountNumber;
     private String holderName;
     private BigDecimal balance;
-    private ArrayList<Transaction> transactions = new ArrayList<>();
+    private final ArrayList<Transaction> transactions = new ArrayList<>();
 
     public Account(String holderName, BigDecimal balance, int accountNumber) {
         if (holderName == null || holderName.trim().isBlank()) {
@@ -29,8 +28,9 @@ public abstract class Account {
 
     public abstract void applyMonthEnd();
 
-    protected void adjustBalance(BigDecimal amount) {
+    protected void adjustBalance(BigDecimal amount,TransactionType transactionType) {
         balance = balance.add(amount);
+        record(transactionType, amount.abs());
     }
 
     public void deposit(BigDecimal amount) {

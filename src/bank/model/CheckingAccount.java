@@ -23,7 +23,7 @@ public class CheckingAccount extends Account {
 
     public void applyMonthEnd() {
         BigDecimal fee = monthlyFee.negate();
-        adjustBalance(fee);
+        adjustBalance(fee,TransactionType.FEE);
     }
 
     @Override

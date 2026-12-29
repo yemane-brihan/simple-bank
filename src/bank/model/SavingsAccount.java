@@ -7,8 +7,7 @@ public class SavingsAccount extends Account {
     private BigDecimal annualRate;
 
     public SavingsAccount(String holderName, BigDecimal balance,
-            int accountNumber, BigDecimal annualRate)
-             {
+            int accountNumber, BigDecimal annualRate) {
 
         super(holderName, balance, accountNumber);
         if (annualRate == null)
@@ -25,12 +24,12 @@ public class SavingsAccount extends Account {
         BigDecimal calaculateRateMonthly = getBalance()
                 .multiply(annualRate)
                 .divide(BigDecimal.valueOf(12), 2, RoundingMode.HALF_UP);
-               
-       adjustBalance(calaculateRateMonthly);
+
+        adjustBalance(calaculateRateMonthly, TransactionType.INTEREST);
 
     }
 
-    public String toString(){
+    public String toString() {
         return "" + getAvailableFunds();
     }
 

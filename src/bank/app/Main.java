@@ -1,7 +1,6 @@
 package bank.app;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 
 import bank.model.Account;
 import bank.model.CheckingAccount;
@@ -42,16 +41,24 @@ public class Main {
         }
         Transaction t = new Transaction(TransactionType.DEPOSIT,
                 new BigDecimal("100"), new BigDecimal("100"));
-        Account x = new SavingsAccount("X", new BigDecimal("0"), 1, new BigDecimal("0.12"));
+         Account x = new SavingsAccount("X", new BigDecimal("0"), 1, new BigDecimal("0.12"));
+
         System.out.println(x.getTransactions().size());
         x.deposit(new BigDecimal("1000"));
+        x.withdraw(new BigDecimal("200"));
         System.out.println(x.getTransactions().size());
+        System.out.println("====================");
+        System.out.println(x.getTransactions());
+        System.out.println("+==================");
+        System.out.println(x.getBalance());
+        x.applyMonthEnd();
+        System.out.println("+++++++++++++++++++++");
+        System.out.println(x.getBalance());
+        System.out.println(x.getTransactions());
 
-        try {
-            Transaction t1 = new Transaction(null, null, null);
-        } catch (IllegalArgumentException ex) {
-            System.out.println(ex.getMessage());
-        }
+        Account c = new CheckingAccount("y", new BigDecimal("100"), 2, new BigDecimal("200"), new BigDecimal("10"));
+        c.applyMonthEnd();
+        System.out.println(c.getBalance());
 
         System.out.println(t);
         System.out.println(t.getAmount());
