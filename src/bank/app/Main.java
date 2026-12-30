@@ -4,12 +4,13 @@ import java.math.BigDecimal;
 
 import bank.model.Account;
 import bank.model.CheckingAccount;
+import bank.model.Customer;
 import bank.model.SavingsAccount;
 
 public class Main {
     public static void main(String[] args) {
 
-        Account account1 = new SavingsAccount("yemane", new BigDecimal("100"), 1, new BigDecimal("0.12"));
+        Account account1 = new SavingsAccount("yemane", new BigDecimal("100"), 3, new BigDecimal("0.12"));
         System.out.println(account1.getBalance());
 
         try {
@@ -37,8 +38,7 @@ public class Main {
             System.out.println("Refused:" + ex.getMessage());
 
         }
-       
-            
+
         Account x = new SavingsAccount("X", new BigDecimal("0"), 1, new BigDecimal("0.12"));
 
         System.out.println(x.getTransactions().size());
@@ -60,5 +60,37 @@ public class Main {
 
         System.out.println(c.getStatement());
 
+        Customer customer = new Customer("abeb", 2);
+        try {
+            customer.addAccount(account1);
+            customer.addAccount(x);
+
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+        }
+        System.out.println(customer.getAccounts().size());
+        try {
+            customer.addAccount(x);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+        }
+
+        System.out.println(customer.getAccounts().size());
+
+        try {
+            customer.addAccount(null);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+        }
+
+        try {
+            customer.searchAccount(1);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+        }
+        System.out.println("++++++++++++");
+
+      System.out.println(customer.searchAccount(0)
+);  
     }
 }

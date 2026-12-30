@@ -24,13 +24,19 @@ public class Customer {
     }
 
     public void addAccount(Account account) {
+        if (account == null) {
+            throw new IllegalArgumentException("Account must not be null");
+        }
+        Account existing = searchAccount(account.getAccountNumber());
+        if (existing != null) {
+            throw new IllegalStateException("Account already exit");
+        }
         accounts.add(account);
-
     }
 
-    public Account searchAccount(int customerId) {
+    public Account searchAccount(int accountNumber) {
         for (Account a : accounts) {
-            if (customerId == getCustomerId()) {
+            if (accountNumber == a.getAccountNumber()) {
                 return a;
             }
         }
@@ -45,7 +51,7 @@ public class Customer {
         return custometId;
     }
 
-    public List<Account> getAccount() {
+    public List<Account> getAccounts() {
         return Collections.unmodifiableList(accounts);
     }
 
