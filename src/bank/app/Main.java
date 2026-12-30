@@ -5,8 +5,6 @@ import java.math.BigDecimal;
 import bank.model.Account;
 import bank.model.CheckingAccount;
 import bank.model.SavingsAccount;
-import bank.model.Transaction;
-import bank.model.TransactionType;;
 
 public class Main {
     public static void main(String[] args) {
@@ -39,8 +37,8 @@ public class Main {
             System.out.println("Refused:" + ex.getMessage());
 
         }
-        Transaction t = new Transaction(TransactionType.DEPOSIT,
-                new BigDecimal("100"), new BigDecimal("100"));
+       
+            
         Account x = new SavingsAccount("X", new BigDecimal("0"), 1, new BigDecimal("0.12"));
 
         System.out.println(x.getTransactions().size());

@@ -23,22 +23,18 @@ public class Customer {
 
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (!(o instanceof Account))
-            return false;
-        for (Account a : accounts) {
-            if (a == o)
-                return true;
-            a = (Account) o;
-
-        }
-        return this.equals(o);
+    public void addAccount(Account account) {
+        accounts.add(account);
 
     }
 
-    public void addAccountToList() {
-
+    public Account searchAccount(int customerId) {
+        for (Account a : accounts) {
+            if (customerId == getCustomerId()) {
+                return a;
+            }
+        }
+        return null;
     }
 
     public String getCustomerName() {
