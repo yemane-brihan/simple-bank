@@ -36,12 +36,13 @@ public class Bank {
         if (accounts.containsKey(account.getAccountNumber())) {
             throw new IllegalStateException("Account aready taken");
         }
-        if (customers.get(customer.getCustomerId()) == null) {
+        Customer registerd = customers.get(customer.getCustomerId());
+        if (registerd== null) {
             throw new IllegalStateException("Customer not registerd");
         }
 
         accounts.put(account.getAccountNumber(), account);
-        customers.put(customer.getCustomerId(), customer);
+        customer.addAccount(account);
 
     }
 
