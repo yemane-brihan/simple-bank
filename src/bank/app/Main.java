@@ -6,6 +6,7 @@ import bank.model.Account;
 import bank.model.CheckingAccount;
 import bank.model.Customer;
 import bank.model.SavingsAccount;
+import bank.service.Bank;
 
 public class Main {
     public static void main(String[] args) {
@@ -91,5 +92,13 @@ public class Main {
         System.out.println("++++++++++++");
 
         System.out.println(customer.searchAccount(0));
+         Bank bank = new Bank();
+         Bank bank2 = new Bank();
+         System.out.println(bank.generateAccountNumber());
+         System.out.println(bank.generateAccountNumber());
+        System.out.println(bank2.generateAccountNumber());
+        System.out.println(bank2.generateAccountNumber());
     }
+
+   
 }

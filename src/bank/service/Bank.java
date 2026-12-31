@@ -1,11 +1,17 @@
 package bank.service;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 import bank.model.Account;
+import bank.model.CheckingAccount;
 import bank.model.Customer;
+import bank.model.SavingsAccount;
+import bank.model.Account;;
 
 public class Bank {
+
+    private static int nextNum = 1001;
     private final Map<Integer, Account> accounts = new HashMap<>();
     private final Map<Integer, Customer> customers = new HashMap<>();
 
@@ -24,26 +30,46 @@ public class Bank {
         return customers.get(customerId);
     }
 
-    public void openAccount(Account account, Customer customer) {
-        if (account == null) {
-            throw new IllegalArgumentException("Account must not null");
+    public Account oppeningSavingAccount(int customerId,
+            BigDecimal openingBalance,
+            BigDecimal annualRate) {
+
+        Customer customer = customers.get(customerId);
+        if(customer==null){
+            throw new IllegalStateException("Customer is not registerd");
         }
 
-        if (customer == null) {
-            throw new IllegalArgumentException("Customer must not be null");
-        }
-
-        if (accounts.containsKey(account.getAccountNumber())) {
-            throw new IllegalStateException("Account aready taken");
-        }
-        Customer registerd = customers.get(customer.getCustomerId());
-        if (registerd== null) {
-            throw new IllegalStateException("Customer not registerd");
-        }
-
-        accounts.put(account.getAccountNumber(), account);
+        Account account = new SavingsAccount(customer.getCustomerName(), openingBalance,
+                generateAccountNumber(), annualRate);
         customer.addAccount(account);
+        accounts.put(generateAccountNumber(), account);
+        return account;
+    }
+public Account oppencheckingAccount(int customerId,BigDecimal oppeningBalance,BigDecimal annualRate){
+    Customer customer = customers.get(customerId);
+    if(customer==null){
+        throw new IllegalStateException("Customer is not registered");
+    }
 
+    Account account =new CheckingAccount(customer.getCustomerName(), oppeningBalance, 
+    generateAccountNumber(), oppeningBalance, annualRate);
+
+    customer.addAccount(account);
+    accounts.put(generateAccountNumber(), account);
+    
+    return account;
+}
+
+    public Account findAccount(int accountNumber) {
+        return accounts.get(accountNumber);
+    }
+
+    public int generateAccountNumber() {
+        int counter = nextNum;
+        counter++;
+        nextNum = counter;
+
+        return counter;
     }
 
 }
