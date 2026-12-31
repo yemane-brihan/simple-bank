@@ -29,10 +29,18 @@ public class Bank {
             throw new IllegalArgumentException("Account must not null");
         }
 
-        if (accounts.containsKey(account.getAccountNumber())) {
-            throw new IllegalArgumentException("Account aready taken");
+        if (customer == null) {
+            throw new IllegalArgumentException("Customer must not be null");
         }
-        accounts.put(customer.getCustomerId(), account);
+
+        if (accounts.containsKey(account.getAccountNumber())) {
+            throw new IllegalStateException("Account aready taken");
+        }
+        if (customers.get(customer.getCustomerId()) == null) {
+            throw new IllegalStateException("Customer not registerd");
+        }
+
+        accounts.put(account.getAccountNumber(), account);
         customers.put(customer.getCustomerId(), customer);
 
     }
