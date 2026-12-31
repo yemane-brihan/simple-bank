@@ -5,8 +5,8 @@ import java.util.Collections;
 import java.util.List;
 
 public class Customer {
-    private final ArrayList<Account> accounts = new ArrayList<>();
-    private final int custometId;
+    private final List<Account> accounts = new ArrayList<>();
+    private final int customerId;
     private final String customerName;
 
     public Customer(String customerName, int customerId) {
@@ -15,11 +15,11 @@ public class Customer {
             throw new IllegalArgumentException("Id must not be negative");
         }
 
-        if (customerName == null || customerName.trim() == "") {
+        if (customerName == null || customerName.isBlank()) {
             throw new IllegalArgumentException("Customer name must not null");
         }
         this.customerName = customerName;
-        this.custometId = customerId;
+        this.customerId = customerId;
 
     }
 
@@ -48,7 +48,7 @@ public class Customer {
     }
 
     public int getCustomerId() {
-        return custometId;
+        return customerId;
     }
 
     public List<Account> getAccounts() {
@@ -56,7 +56,7 @@ public class Customer {
     }
 
     public String toString() {
-        return "Name " + customerName + " Id: " + customerName;
+        return "Name " + customerName + " Id: " + customerId;
     }
 
 }

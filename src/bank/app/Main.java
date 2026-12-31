@@ -90,7 +90,6 @@ public class Main {
         }
         System.out.println("++++++++++++");
 
-      System.out.println(customer.searchAccount(0)
-);  
+        System.out.println(customer.searchAccount(0));
     }
 }
