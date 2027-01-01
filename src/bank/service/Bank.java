@@ -29,7 +29,7 @@ public class Bank {
         return customers.get(customerId);
     }
 
-    public Account oppeningSavingAccount(int customerId,
+    public Account opengSaving(int customerId,
             BigDecimal openingBalance,
             BigDecimal annualRate) {
 
@@ -38,35 +38,51 @@ public class Bank {
             throw new IllegalStateException("Customer is not registerd");
         }
         int accountNo = generateAccountNumber();
-        Account account = new SavingsAccount(customer.getCustomerName(), accountNo,openingBalance,
-                 annualRate);
+        Account account = new SavingsAccount(customer.getCustomerName(), accountNo, openingBalance,
+                annualRate);
         customer.addAccount(account);
         accounts.put(accountNo, account);
         return account;
     }
 
-    public Account oppencheckingAccount(int customerId, BigDecimal oppenningBalance,BigDecimal overdraftLimt, BigDecimal monthlyfee) {
+    public Account openchecking(int customerId, BigDecimal oppenningBalance, BigDecimal overdraftLimt,
+            BigDecimal monthlyfee) {
         Customer customer = customers.get(customerId);
         if (customer == null) {
             throw new IllegalStateException("Customer is not registered");
         }
         int accountNo = generateAccountNumber();
-        Account account =  new CheckingAccount(customer.getCustomerName(),accountNo ,oppenningBalance,overdraftLimt,monthlyfee);
+        Account account = new CheckingAccount(customer.getCustomerName(), accountNo, oppenningBalance, overdraftLimt,
+                monthlyfee);
 
         customer.addAccount(account);
         accounts.put(accountNo, account);
+        nextNum++;
         return account;
     }
 
     public Account findAccount(int accountNumber) {
+        if (accountNumber <= 1000) {
+            System.out.println("Incorrect account");
+        }
+        if (accounts.get(accountNumber) == null) {
+            throw new IllegalArgumentException("Account not found");
+        }
         return accounts.get(accountNumber);
     }
 
     private int generateAccountNumber() {
-
         int counter = nextNum;
-        nextNum++;
+
         return counter;
+    }
+
+    public void Transfer(int accountW, int accoutD, BigDecimal amount) {
+     Account foundWith=   findAccount(accountW);
+      foundWith.withdraw(amount);
+      Account foundDeposit= findAccount(accoutD);
+      foundDeposit.deposit(amount);
+
     }
 
 }
