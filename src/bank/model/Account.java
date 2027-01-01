@@ -11,7 +11,7 @@ public abstract class Account {
     private BigDecimal balance;
     private final ArrayList<Transaction> transactions = new ArrayList<>();
 
-    public Account(String holderName, BigDecimal balance, int accountNumber) {
+    public Account(String holderName,int accountNo, BigDecimal balance) {
         if (holderName == null || holderName.trim().isBlank()) {
             throw new IllegalArgumentException("Name must not be empty");
         }
@@ -23,7 +23,7 @@ public abstract class Account {
         }
         this.holderName = holderName;
         this.balance = balance;
-        this.accountNumber = accountNumber;
+        this.accountNumber = accountNo;
     }
 
     public abstract void applyMonthEnd();

@@ -7,7 +7,6 @@ import bank.model.Account;
 import bank.model.CheckingAccount;
 import bank.model.Customer;
 import bank.model.SavingsAccount;
-import bank.model.Account;;
 
 public class Bank {
 
@@ -35,40 +34,38 @@ public class Bank {
             BigDecimal annualRate) {
 
         Customer customer = customers.get(customerId);
-        if(customer==null){
+        if (customer == null) {
             throw new IllegalStateException("Customer is not registerd");
         }
-
-        Account account = new SavingsAccount(customer.getCustomerName(), openingBalance,
-                generateAccountNumber(), annualRate);
+        int accountNo = generateAccountNumber();
+        Account account = new SavingsAccount(customer.getCustomerName(), accountNo,openingBalance,
+                 annualRate);
         customer.addAccount(account);
-        accounts.put(generateAccountNumber(), account);
+        accounts.put(accountNo, account);
         return account;
     }
-public Account oppencheckingAccount(int customerId,BigDecimal oppeningBalance,BigDecimal annualRate){
-    Customer customer = customers.get(customerId);
-    if(customer==null){
-        throw new IllegalStateException("Customer is not registered");
+
+    public Account oppencheckingAccount(int customerId, BigDecimal oppenningBalance,BigDecimal overdraftLimt, BigDecimal monthlyfee) {
+        Customer customer = customers.get(customerId);
+        if (customer == null) {
+            throw new IllegalStateException("Customer is not registered");
+        }
+        int accountNo = generateAccountNumber();
+        Account account =  new CheckingAccount(customer.getCustomerName(),accountNo ,oppenningBalance,overdraftLimt,monthlyfee);
+
+        customer.addAccount(account);
+        accounts.put(accountNo, account);
+        return account;
     }
-
-    Account account =new CheckingAccount(customer.getCustomerName(), oppeningBalance, 
-    generateAccountNumber(), oppeningBalance, annualRate);
-
-    customer.addAccount(account);
-    accounts.put(generateAccountNumber(), account);
-    
-    return account;
-}
 
     public Account findAccount(int accountNumber) {
         return accounts.get(accountNumber);
     }
 
-    public int generateAccountNumber() {
-        int counter = nextNum;
-        counter++;
-        nextNum = counter;
+    private int generateAccountNumber() {
 
+        int counter = nextNum;
+        nextNum++;
         return counter;
     }
 

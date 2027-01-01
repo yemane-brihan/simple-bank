@@ -6,9 +6,9 @@ public class CheckingAccount extends Account {
     private final BigDecimal overdraftLimit;
     private final BigDecimal monthlyFee;
 
-    public CheckingAccount(String holderName, BigDecimal balance, int accountNumber, BigDecimal overdraftLimt,
+    public CheckingAccount(String holderName, int accountNumber,BigDecimal balance,  BigDecimal overdraftLimt,
             BigDecimal monthlyFee) {
-        super(holderName, balance, accountNumber);
+        super(holderName,accountNumber,balance);
         if (monthlyFee == null || overdraftLimt == null) {
             throw new IllegalArgumentException("Monthly fee or overdraftLimt must not null");
         }

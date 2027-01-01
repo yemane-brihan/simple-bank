@@ -6,10 +6,9 @@ import java.math.RoundingMode;
 public class SavingsAccount extends Account {
     private final BigDecimal annualRate;
 
-    public SavingsAccount(String holderName, BigDecimal balance,
-            int accountNumber, BigDecimal annualRate) {
+    public SavingsAccount(String holderName,int accountNo, BigDecimal balance, BigDecimal annualRate) {
 
-        super(holderName, balance, accountNumber);
+        super(holderName, accountNo,balance);
         if (annualRate == null)
             throw new IllegalArgumentException("rate must not be null");
         if (annualRate.compareTo(BigDecimal.ZERO) < 0) {
