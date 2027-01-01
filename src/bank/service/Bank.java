@@ -19,7 +19,7 @@ public class Bank {
             throw new IllegalArgumentException("customer must not be null");
         }
         if (customers.containsKey(customer.getCustomerId())) {
-            throw new IllegalStateException("customer already exit");
+            throw new IllegalStateException("customer already exits");
         }
 
         customers.put(customer.getCustomerId(), customer);
@@ -35,7 +35,7 @@ public class Bank {
 
         Customer customer = customers.get(customerId);
         if (customer == null) {
-            throw new IllegalStateException("Customer is not registerd");
+            throw new IllegalStateException("Customer is not registered");
         }
         int accountNo = generateAccountNumber();
         Account account = new SavingsAccount(customer.getCustomerName(), accountNo, openingBalance,
@@ -57,7 +57,7 @@ public class Bank {
 
         customer.addAccount(account);
         accounts.put(accountNo, account);
-        nextNum++;
+
         return account;
     }
 
@@ -73,15 +73,18 @@ public class Bank {
 
     private int generateAccountNumber() {
         int counter = nextNum;
-
+        nextNum++;
         return counter;
     }
 
-    public void Transfer(int accountW, int accoutD, BigDecimal amount) {
-     Account foundWith=   findAccount(accountW);
-      foundWith.withdraw(amount);
-      Account foundDeposit= findAccount(accoutD);
-      foundDeposit.deposit(amount);
+    public void Transfer(int fromNumber, int toNumber, BigDecimal amount) {
+        Account foundWith = findAccount(fromNumber);
+        Account foundDeposit = findAccount(toNumber);
+        if (foundWith.getAccountNumber() == foundDeposit.getAccountNumber()) {
+            throw new IllegalStateException("Trasfer to the same account is not allowed");
+        }
+        foundWith.withdraw(amount);
+        foundDeposit.deposit(amount);
 
     }
 
